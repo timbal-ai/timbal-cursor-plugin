@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "timbal": {
+      "url": "https://api.timbal.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node ./scripts/guard-workflow.mjs",
+        "matcher": "Write|StrReplace|EditNotebook|ApplyPatch",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+---
+description: "Timbal runtime conventions for api/ and ui/ — uv for Python, bun for TypeScript, SDK through API layer."
+alwaysApply: false
+globs: "api/**,ui/**"
+---
+
+# Timbal runtime conventions
+
+## Execution
+
+- **Python**: use `uv run` (never bare `python` or `pip`).
+- **TypeScript**: use `bun` for tsx and package scripts.
+
+## Architecture
+
+```
+UI (React + Vite)  →  API (Elysia + Bun)  →  Timbal Platform (SDK)
+```
+
+The UI has no direct platform access. All KB queries, workforce calls, file uploads, and session info go through the API.
+
+## Auth
+
+Use the SDK's `timbalAuth()` Elysia plugin — never write custom auth middleware. The injected `timbal` instance in route handlers is already scoped to the authenticated user.
+
+## SDK vs MCP
+
+- **MCP tools** (agent/build time): `codegen`, `query_knowledge_base`, etc.
+- **SDK** (deployed app runtime): `timbal.query()`, `timbal.callWorkforce()`, `timbal.uploadFileFromBuffer()`.
+
+Load the **`timbal-api`** skill when writing or modifying API routes.
+
+## Environment
+
+`TIMBAL_PROJECT_ID` enables auth in production. Local dev without it skips auth. Other vars (`TIMBAL_ORG_ID`, `TIMBAL_KB_ID`, `TIMBAL_API_KEY`) are set automatically on deploy.

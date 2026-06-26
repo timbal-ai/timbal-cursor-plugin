@@ -1,0 +1,38 @@
+---
+description: "Core Timbal MCP conventions — set project context first, prefer platform KBs and codegen over local workarounds."
+alwaysApply: true
+---
+
+# Timbal core conventions
+
+## Project context is mandatory
+
+Before calling any project-specific Timbal MCP tool (`get_project`, `codegen`, `query_knowledge_base`, etc.), ensure project context is set:
+
+1. Call `set_project_context` with one of:
+   - Output of `git remote get-url origin` (GitHub or Timbal git URL)
+   - Current working directory if in a Timbal worktree (`.../orgs/{org_id}/projects/{project_id}/...`)
+   - Numeric Timbal project ID (e.g. `"255"`)
+2. Confirm with `whoami` or `get_project` if unsure.
+
+Try `git remote get-url origin` first; if that fails (e.g. worktree), use `pwd`.
+
+## Knowledge base flow
+
+1. `get_knowledge_base_schema` before `query_knowledge_base`.
+2. If no KB is linked: `list_knowledge_bases` → `create_knowledge_base` + `link_knowledge_base_to_project`, or link an existing `kb_id`.
+3. Do **not** invent local file/database substitutes unless the user explicitly refuses platform KBs.
+
+## Tabular vs document ingest
+
+- **Structured data** (CSV, Excel, analytics): `import_kb_table` → query via SQL.
+- **Documents** (PDF, manuals, notes): `add_kb_file` → search via `vector_search`, `fts_search`, `hybrid_search`.
+
+## Codegen over direct edits
+
+All changes to `workflow.py`, workforce structure, and `uv.lock` go through the Timbal MCP `codegen` tool. Load the `timbal-codegen` skill before calling it.
+
+## Runtime vs build-time
+
+- **MCP tools** (this plugin): for you, the agent, at build/edit time.
+- **SDK** (`@timbal-ai/timbal-sdk`, `timbal` Python package): for the user's deployed app at runtime. Never mix these up.

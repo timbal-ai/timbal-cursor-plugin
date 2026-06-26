@@ -1,0 +1,12 @@
+{
+  "name": "timbal-cursor-plugin",
+  "owner": {
+    "name": "Timbal"
+  },
+  "plugins": [
+    {
+      "name": "timbal",
+      "source": "plugins/timbal"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+---
+description: "Enforce Timbal codegen for workflow.py and timbal.yaml — never hand-edit workforce files."
+alwaysApply: false
+globs: "**/workflow.py,**/timbal.yaml"
+---
+
+# Timbal codegen guardrails
+
+## Never edit workflow.py directly
+
+All changes to `workflow.py` (tools, steps, edges, agents, params, models) must go through the Timbal MCP **`codegen`** tool. Load the **`timbal-codegen`** skill before calling it.
+
+Do not use Edit/Write on `workflow.py` unless `codegen` failed at least three times with different approaches — then explain why and run `get-flow` with `format: compact` to verify.
+
+Codegen uses libcst for syntax-preserving Python edits and respects the worktree write lock.
+
+## timbal.yaml
+
+The workforce entry point (`fqn: "workflow.py::workflow"`) is managed by codegen scaffolding. Do not hand-edit unless codegen cannot express the change.
+
+## Invocation shape
+
+```json
+{
+  "workforce": "<folder under workforce/>",
+  "command": "<subcommand>",
+  "args": { }
+}
+```
+
+Session supplies org, project, and branch — you only pass `workforce`, `command`, and `args`.
+
+## Common commands
+
+| Task | command | args highlights |
+|------|---------|-----------------|
+| Inspect flow | `get-flow` | `{ "format": "compact" }` |
+| Add tool | `add-tool` | `{ "type": "WebSearch" }` |
+| Add step | `add-step` | `{ "type": "Agent", "config": { ... } }` |
+| Wire param | `set-param` | `{ "target": "...", "name": "prompt", "type": "map", "source": "..." }` |
+| Test run | `test` | `{ "input": { ... } }` — no streaming over MCP |
+| Bump deps | `update` | `{ "packages": ["timbal"] }` |
+
+See the **`timbal-codegen`** skill for the full command vocabulary.

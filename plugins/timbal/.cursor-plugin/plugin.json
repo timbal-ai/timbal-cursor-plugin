@@ -1,0 +1,23 @@
+{
+  "name": "timbal",
+  "displayName": "Timbal",
+  "version": "1.0.0",
+  "description": "Build AI applications on Timbal — knowledge bases, workforce codegen, and project management via the hosted Timbal MCP server.",
+  "author": {
+    "name": "Timbal",
+    "email": "hello@timbal.ai"
+  },
+  "license": "MIT",
+  "keywords": [
+    "timbal",
+    "ai",
+    "mcp",
+    "knowledge-base",
+    "workflow",
+    "codegen",
+    "agents"
+  ],
+  "homepage": "https://timbal.ai",
+  "repository": "https://github.com/timbal-ai/timbal-cursor-plugin",
+  "logo": "assets/logo.svg"
+}
